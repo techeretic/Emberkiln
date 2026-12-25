@@ -1,0 +1,476 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		26295171A3C9C767E3B321FE /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 2E5A8D326A42B1DCE413DB11 /* PrivacyInfo.xcprivacy */; };
+		3478674E69079A1A2B842082 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F1FA956B64418BDA36BD2313 /* Assets.xcassets */; };
+		5502888C98F51DE45661D1CE /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F0F5AEF023C1F73A5A5B417 /* RootView.swift */; };
+		635853DE4FADDF18ABBFE997 /* Sound.swift in Sources */ = {isa = PBXBuildFile; fileRef = B89ED29A259540586506CF91 /* Sound.swift */; };
+		8E567508BF8F797B1BBF486A /* LevelGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CA50811AE205C9F8B8BAAFD /* LevelGenerator.swift */; };
+		93BBCCBCFBE2C5ACEA5F0956 /* GameScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE386D55063A68F9AAF6ADA9 /* GameScene.swift */; };
+		AE1B44D0F72B4A7608695019 /* EmberkilnApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45CB986BE8A59BC3B7ED8136 /* EmberkilnApp.swift */; };
+		E9F78773D26E27EAEF9E82CC /* Art.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F4A91B059F2E3335070758D /* Art.swift */; };
+		F7C01B8E7E1E0624C37A95A3 /* GameState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9849ABA016E600264C42CADD /* GameState.swift */; };
+		FA208A0848BB8C9E2E1C839B /* EmberkilnTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F33ED677C901B4DCADB990C /* EmberkilnTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		46CA1B88D109CB534AFD8BB6 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 0FAA3386CB9190F186C51295 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4103429332019E459E3B6907;
+			remoteInfo = Emberkiln;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		06B935C1EB432699922790E8 /* EmberkilnTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = EmberkilnTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		0CA50811AE205C9F8B8BAAFD /* LevelGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelGenerator.swift; sourceTree = "<group>"; };
+		1F0F5AEF023C1F73A5A5B417 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		2098160625949EB2A4AFBD30 /* Emberkiln.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Emberkiln.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		2E5A8D326A42B1DCE413DB11 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		45CB986BE8A59BC3B7ED8136 /* EmberkilnApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmberkilnApp.swift; sourceTree = "<group>"; };
+		5F4A91B059F2E3335070758D /* Art.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Art.swift; sourceTree = "<group>"; };
+		6F33ED677C901B4DCADB990C /* EmberkilnTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmberkilnTests.swift; sourceTree = "<group>"; };
+		9849ABA016E600264C42CADD /* GameState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameState.swift; sourceTree = "<group>"; };
+		B89ED29A259540586506CF91 /* Sound.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Sound.swift; sourceTree = "<group>"; };
+		BE386D55063A68F9AAF6ADA9 /* GameScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScene.swift; sourceTree = "<group>"; };
+		F0C4436B13E3B1EB8E158DFC /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		F1FA956B64418BDA36BD2313 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		403867A2146C971A6A7757F5 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				F0C4436B13E3B1EB8E158DFC /* Base.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		41CC611730465C1CD5740851 = {
+			isa = PBXGroup;
+			children = (
+				403867A2146C971A6A7757F5 /* Config */,
+				EF71A4F59937FF827F63F49B /* Emberkiln */,
+				FBBB5E3C836BC680A57E4A82 /* Tests */,
+				D80610E17F837E62235077F2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		7DF73679530FE4B25260D59E /* Game */ = {
+			isa = PBXGroup;
+			children = (
+				5F4A91B059F2E3335070758D /* Art.swift */,
+				BE386D55063A68F9AAF6ADA9 /* GameScene.swift */,
+				0CA50811AE205C9F8B8BAAFD /* LevelGenerator.swift */,
+				B89ED29A259540586506CF91 /* Sound.swift */,
+			);
+			path = Game;
+			sourceTree = "<group>";
+		};
+		9D0DC348AC366C3EAC339454 /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				9849ABA016E600264C42CADD /* GameState.swift */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		C4886C21E00B9D20917E3AF3 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				1F0F5AEF023C1F73A5A5B417 /* RootView.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		D80610E17F837E62235077F2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				2098160625949EB2A4AFBD30 /* Emberkiln.app */,
+				06B935C1EB432699922790E8 /* EmberkilnTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		EF71A4F59937FF827F63F49B /* Emberkiln */ = {
+			isa = PBXGroup;
+			children = (
+				F1FA956B64418BDA36BD2313 /* Assets.xcassets */,
+				2E5A8D326A42B1DCE413DB11 /* PrivacyInfo.xcprivacy */,
+				F43EE9AF1135C8346BF3838F /* App */,
+				7DF73679530FE4B25260D59E /* Game */,
+				9D0DC348AC366C3EAC339454 /* Store */,
+				C4886C21E00B9D20917E3AF3 /* UI */,
+			);
+			path = Emberkiln;
+			sourceTree = "<group>";
+		};
+		F43EE9AF1135C8346BF3838F /* App */ = {
+			isa = PBXGroup;
+			children = (
+				45CB986BE8A59BC3B7ED8136 /* EmberkilnApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		FBBB5E3C836BC680A57E4A82 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				6F33ED677C901B4DCADB990C /* EmberkilnTests.swift */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		4103429332019E459E3B6907 /* Emberkiln */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 246EF1FAA5674ECE2D82C62D /* Build configuration list for PBXNativeTarget "Emberkiln" */;
+			buildPhases = (
+				46CBACBFDA5FD84BAD957C5C /* Sources */,
+				E1DB0F5B75E48E5C8D32D768 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Emberkiln;
+			packageProductDependencies = (
+			);
+			productName = Emberkiln;
+			productReference = 2098160625949EB2A4AFBD30 /* Emberkiln.app */;
+			productType = "com.apple.product-type.application";
+		};
+		9AB807D3DD9D2583DF04B183 /* EmberkilnTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5977B4C0AC4802A3882349B1 /* Build configuration list for PBXNativeTarget "EmberkilnTests" */;
+			buildPhases = (
+				689959882BF500C6F7A224E8 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				943CE5678747596FF022EE7A /* PBXTargetDependency */,
+			);
+			name = EmberkilnTests;
+			packageProductDependencies = (
+			);
+			productName = EmberkilnTests;
+			productReference = 06B935C1EB432699922790E8 /* EmberkilnTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		0FAA3386CB9190F186C51295 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					4103429332019E459E3B6907 = {
+						ProvisioningStyle = Automatic;
+					};
+					9AB807D3DD9D2583DF04B183 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 2B200B52D89508A8515C302B /* Build configuration list for PBXProject "Emberkiln" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 41CC611730465C1CD5740851;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D80610E17F837E62235077F2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4103429332019E459E3B6907 /* Emberkiln */,
+				9AB807D3DD9D2583DF04B183 /* EmberkilnTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E1DB0F5B75E48E5C8D32D768 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3478674E69079A1A2B842082 /* Assets.xcassets in Resources */,
+				26295171A3C9C767E3B321FE /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		46CBACBFDA5FD84BAD957C5C /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E9F78773D26E27EAEF9E82CC /* Art.swift in Sources */,
+				AE1B44D0F72B4A7608695019 /* EmberkilnApp.swift in Sources */,
+				93BBCCBCFBE2C5ACEA5F0956 /* GameScene.swift in Sources */,
+				F7C01B8E7E1E0624C37A95A3 /* GameState.swift in Sources */,
+				8E567508BF8F797B1BBF486A /* LevelGenerator.swift in Sources */,
+				5502888C98F51DE45661D1CE /* RootView.swift in Sources */,
+				635853DE4FADDF18ABBFE997 /* Sound.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		689959882BF500C6F7A224E8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FA208A0848BB8C9E2E1C839B /* EmberkilnTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		943CE5678747596FF022EE7A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4103429332019E459E3B6907 /* Emberkiln */;
+			targetProxy = 46CA1B88D109CB534AFD8BB6 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		414C9854713CEBA89244E20F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = tools.prathamesh.emberkiln.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Emberkiln.app/Emberkiln";
+			};
+			name = Release;
+		};
+		4B484F05F5A7CA5E6B75496A /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F0C4436B13E3B1EB8E158DFC /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		4D3BEBB581CB67DC10FB4191 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				EK_PROFILE = "Emberkiln App Store";
+				INFOPLIST_FILE = Config/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = tools.prathamesh.emberkiln;
+				PRODUCT_NAME = Emberkiln;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		60D25A7DBEFE6211104AA113 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F0C4436B13E3B1EB8E158DFC /* Base.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		6999BF1791AE5E78FE47DBC0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				EK_PROFILE = "Emberkiln App Store";
+				INFOPLIST_FILE = Config/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = tools.prathamesh.emberkiln;
+				PRODUCT_NAME = Emberkiln;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		6F40601E11702B8791938DD8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = tools.prathamesh.emberkiln.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Emberkiln.app/Emberkiln";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		246EF1FAA5674ECE2D82C62D /* Build configuration list for PBXNativeTarget "Emberkiln" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4D3BEBB581CB67DC10FB4191 /* Debug */,
+				6999BF1791AE5E78FE47DBC0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		2B200B52D89508A8515C302B /* Build configuration list for PBXProject "Emberkiln" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				60D25A7DBEFE6211104AA113 /* Debug */,
+				4B484F05F5A7CA5E6B75496A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5977B4C0AC4802A3882349B1 /* Build configuration list for PBXNativeTarget "EmberkilnTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6F40601E11702B8791938DD8 /* Debug */,
+				414C9854713CEBA89244E20F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 0FAA3386CB9190F186C51295 /* Project object */;
+}

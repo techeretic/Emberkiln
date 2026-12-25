@@ -1,0 +1,6 @@
+First build of Emberkiln.
+
+- Play a few levels: does the paddle follow your thumb well, and is the ball speed right?
+- Catch each power-up: wide paddle, two more balls, slow ball, fireball, extra life.
+- Lose a game and check the high scores list.
+- Try it with the silent switch on and off, and with music playing.
