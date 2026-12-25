@@ -30,11 +30,12 @@ struct RootView: View {
                         .transition(.opacity)
                 case .ready, .playing, .levelCleared:
                     HUDView(game: game, pause: scene.pause)
+                        .frame(maxWidth: fieldWidth(proxy))
                     if game.phase == .ready {
                         Text("Tap to launch")
                             .font(.system(.headline, design: .rounded, weight: .semibold))
                             .foregroundStyle(.white.opacity(0.75))
-                            .padding(.top, 150)
+                            .padding(.top, proxy.size.height * 0.18)
                             .allowsHitTesting(false)
                             .transition(.opacity)
                     }
@@ -45,6 +46,7 @@ struct RootView: View {
                     }
                 case .paused:
                     HUDView(game: game, pause: {})
+                        .frame(maxWidth: fieldWidth(proxy))
                     PauseView(resume: scene.resume, restart: scene.startGame, quit: scene.quit)
                         .transition(.opacity)
                 case .gameOver:
@@ -62,6 +64,14 @@ struct RootView: View {
         }
         .sheet(isPresented: $showScores) { ScoresView(scores: scores) }
         .sheet(isPresented: $showHelp) { HelpView() }
+    }
+
+    /// The score bar is as wide as the field, which on an iPad is a column in the middle of the screen.
+    private func fieldWidth(_ proxy: GeometryProxy) -> CGFloat {
+        let safe = proxy.safeAreaInsets
+        let full = CGSize(width: proxy.size.width + safe.leading + safe.trailing,
+                          height: proxy.size.height + safe.top + safe.bottom)
+        return GameScene.fieldWidth(in: full)
     }
 
     private func insets(_ proxy: GeometryProxy) -> UIEdgeInsets {
@@ -403,7 +413,7 @@ struct HelpView: View {
                     Toggle("Haptics", isOn: $haptics)
                 }
                 Section {
-                    Text("Emberkiln works offline and collects nothing. Your scores stay on this iPhone.")
+                    Text("Emberkiln works offline and collects nothing. Your scores stay on this device.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }

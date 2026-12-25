@@ -1,6 +1,6 @@
-First build of Emberkiln.
+Emberkiln now runs on iPad too.
 
-- Play a few levels: does the paddle follow your thumb well, and is the ball speed right?
+- iPad: play upright and sideways, and turn the iPad in the middle of a level. The field should stay a column in the middle.
+- iPhone: nothing should have changed. Check that the field still fills the screen.
 - Catch each power-up: wide paddle, two more balls, slow ball, fireball, extra life.
-- Lose a game and check the high scores list.
 - Try it with the silent switch on and off, and with music playing.

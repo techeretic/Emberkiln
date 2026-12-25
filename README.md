@@ -1,6 +1,6 @@
 # Emberkiln
 
-A paddle-and-ball brick breaker for iPhone. Keep the ember in play, break every brick, and see how far you get:
+A paddle-and-ball brick breaker for iPhone and iPad. Keep the ember in play, break every brick, and see how far you get:
 **there is no last level**.
 
 <p>
@@ -31,7 +31,8 @@ feel right: the paddle sets the angle, and the ball never slips through a brick.
 - **Multiplier.** Break bricks without touching the paddle and each one is worth more, up to ×8.
 - **High scores.** Your ten best games, kept on the device.
 - **Sound and haptics**, each with its own switch. Sound obeys the silent switch and plays over your music.
-- **Private.** No network, no accounts, no tracking. Nothing leaves the iPhone.
+- **iPhone and iPad.** On an iPad the field is a column in the middle of the screen, upright or sideways.
+- **Private.** No network, no accounts, no tracking. Nothing leaves the device.
 
 ## How to play
 

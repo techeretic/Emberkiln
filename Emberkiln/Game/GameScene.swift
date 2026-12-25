@@ -79,7 +79,11 @@ final class GameScene: SKScene {
     private let backdrop = SKSpriteNode()
     private let ceiling = SKSpriteNode(color: Palette.ember.withAlphaComponent(0.55), size: .zero)
     private let paddle = SKSpriteNode()
+    private let walls = [SKSpriteNode(color: Palette.ember.withAlphaComponent(0.35), size: .zero),
+                         SKSpriteNode(color: Palette.ember.withAlphaComponent(0.35), size: .zero)]
 
+    /// Where the field sits on the screen. On an iPad the field is a column in the middle.
+    private var origin = CGPoint.zero
     private var m = Metrics()
     private var bricks: [Brick] = []
     private var grid: [Int: Brick] = [:]
@@ -117,6 +121,10 @@ final class GameScene: SKScene {
         addChild(world)
         ceiling.zPosition = 1
         world.addChild(ceiling)
+        for wall in walls {
+            wall.zPosition = 1
+            world.addChild(wall)
+        }
         world.addChild(brickLayer)
         effectLayer.zPosition = 5
         world.addChild(effectLayer)
@@ -143,8 +151,11 @@ final class GameScene: SKScene {
     private func relayout() {
         guard size.width > 10, size.height > 10 else { return }
         let old = m
-        m.width = size.width
+        m.width = GameScene.fieldWidth(in: size)
         m.height = size.height
+        origin = CGPoint(x: ((size.width - m.width) / 2).rounded(), y: 0)
+        world.removeAction(forKey: "shake")
+        world.position = origin
         m.top = size.height - insets.top - 58
         let cols = CGFloat(LevelGenerator.cols)
         m.brickW = (m.width - 2 * m.side - m.gap * (cols - 1)) / cols
@@ -158,6 +169,11 @@ final class GameScene: SKScene {
         backdrop.size = size
         ceiling.size = CGSize(width: m.width, height: 1.5)
         ceiling.position = CGPoint(x: m.width / 2, y: m.top)
+        for (index, wall) in walls.enumerated() {
+            wall.isHidden = origin.x < 1
+            wall.size = CGSize(width: 1.5, height: m.top)
+            wall.position = CGPoint(x: index == 0 ? 0 : m.width, y: m.top / 2)
+        }
 
         for brick in bricks { place(brick) }
         let sx = old.width > 0 ? m.width / old.width : 1
@@ -174,6 +190,11 @@ final class GameScene: SKScene {
             dress(drop)
         }
         drawPaddle()
+    }
+
+    /// The field is never wider than a tall phone screen would make it, so bricks keep their shape on an iPad.
+    static func fieldWidth(in size: CGSize) -> CGFloat {
+        min(size.width, (size.height * 0.56).rounded())
     }
 
     private var targetPaddleWidth: CGFloat { m.width * (wide > 0 ? 0.36 : 0.23) }
@@ -748,12 +769,14 @@ final class GameScene: SKScene {
 
     private func shake() {
         world.removeAction(forKey: "shake")
-        world.position = .zero
+        world.position = origin
+        let base = origin
         let moves: [SKAction] = (0..<5).map { index in
             let reach = CGFloat(5 - index) * 1.6
-            return .move(to: CGPoint(x: .random(in: -reach...reach), y: .random(in: -reach...reach)), duration: 0.03)
+            return .move(to: CGPoint(x: base.x + .random(in: -reach...reach), y: base.y + .random(in: -reach...reach)),
+                         duration: 0.03)
         }
-        world.run(.sequence(moves + [.move(to: .zero, duration: 0.03)]), withKey: "shake")
+        world.run(.sequence(moves + [.move(to: base, duration: 0.03)]), withKey: "shake")
     }
 
     private func flash(_ color: UIColor) {
