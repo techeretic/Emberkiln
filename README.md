@@ -3,12 +3,13 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/iOS-17%2B-FF8A3D?style=for-the-badge&logo=apple&logoColor=white" alt="iOS 17 or later">
+  <img src="https://img.shields.io/badge/iOS-17%2B-FF8A3D?style=for-the-badge" alt="iOS 17 or later">
   <img src="https://img.shields.io/badge/iPhone%20%2B%20iPad-FF5D6C?style=for-the-badge" alt="iPhone and iPad">
   <img src="https://img.shields.io/badge/Swift-5-FF9F43?style=for-the-badge&logo=swift&logoColor=white" alt="Swift 5">
   <img src="https://img.shields.io/badge/SwiftUI%20%2B%20SpriteKit-4DA8FF?style=for-the-badge" alt="SwiftUI and SpriteKit">
   <img src="https://img.shields.io/badge/packages-none-62E08A?style=for-the-badge" alt="No packages">
   <img src="https://img.shields.io/badge/network-never-9B7BFF?style=for-the-badge" alt="Never uses the network">
+  <img src="https://img.shields.io/badge/license-Apache%202.0-FF6BCB?style=for-the-badge" alt="Apache 2.0 license">
 </p>
 
 # Emberkiln
@@ -21,6 +22,8 @@ A paddle-and-ball brick breaker for iPhone and iPad. Keep the ember in play, bre
   <img src="docs/play.png" width="240" alt="Level 1 with the ball in play">
   <img src="docs/over.png" width="240" alt="Game over with a new best score">
 </p>
+
+Website: [emberkiln.prathamesh.dev](https://emberkiln.prathamesh.dev) · [Privacy](https://emberkiln.prathamesh.dev/privacy.html) · [Support](https://emberkiln.prathamesh.dev/support.html)
 
 It grew out of [Bricks on prathamesh.tools](https://prathamesh.tools/tools/bricks/), and keeps what makes that one
 feel right: the paddle sets the angle, and the ball never slips through a brick.
@@ -99,7 +102,8 @@ xcodegen generate
 open Emberkiln.xcodeproj
 ```
 
-Pick a simulator and run. For a real iPhone, put your team in `Config/Local.xcconfig` (it isn't in git):
+Pick a simulator and run. For a real device, put your team in `Config/Local.xcconfig` (it isn't in git), and change
+the bundle ID `tools.prathamesh.emberkiln` in `project.yml` to one of your own:
 
 ```
 DEVELOPMENT_TEAM = ABCDE12345
@@ -137,3 +141,11 @@ The top row is the eight brick colours, one per row of bricks. Below them are th
 the title, and the two ends of the night sky behind the field. They all live in `Palette` in `Art.swift`.
 
 Releases to TestFlight are described in [RELEASE.md](RELEASE.md).
+
+The website at [emberkiln.prathamesh.dev](https://emberkiln.prathamesh.dev) is the `site/` folder. `scripts/publish-site.sh`
+pushes it to the `gh-pages` branch, which GitHub Pages serves.
+
+## License
+
+The code is under the [Apache License 2.0](LICENSE). The name "Emberkiln" and the app icon are not: if you publish
+your own build, give it another name and icon. See [NOTICE](NOTICE).

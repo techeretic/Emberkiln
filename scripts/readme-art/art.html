@@ -2,6 +2,8 @@
 <!-- The pictures in the README. Open with #hero, #bricks, #powerups or #palette;
      scripts/make-readme-art.sh turns each into a PNG in docs/. Colours match Emberkiln/Game/Art.swift. -->
 <meta charset="utf-8">
+<!-- Nunito is under the SIL Open Font License. It is fetched when the pictures are drawn, not kept here. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=block">
 <style>
   :root {
     --ember: #FF8A3D; --hot: #FFE3A6; --flame: #FF4D4D; --ink: #0B0D1E;
@@ -10,7 +12,7 @@
   }
   * { box-sizing: border-box; margin: 0; }
   html, body { background: transparent; }
-  body { font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; color: #fff; }
+  body { font-family: "Nunito", sans-serif; color: #fff; }
   .card {
     display: none; position: relative; overflow: hidden; width: 1280px; border-radius: 36px;
     background:
@@ -100,7 +102,7 @@
   #palette { height: 286px; padding: 40px; }
   #palette .row { display: grid; grid-template-columns: repeat(8, 1fr); gap: 14px; }
   #palette .sw { height: 96px; border-radius: 18px; background: var(--c); display: grid; place-items: end center; padding-bottom: 10px;
-    font: 700 19px ui-monospace, "SF Mono", Menlo, monospace; color: var(--ink); }
+    font: 800 19px "Nunito", sans-serif; letter-spacing: 1px; color: var(--ink); }
   #palette .row + .row { margin-top: 14px; grid-template-columns: repeat(5, 1fr); }
   #palette .sw.dark { color: #fff; border: 1.5px solid rgba(255,255,255,.22); }
 </style>
@@ -156,6 +158,7 @@
 
 <script>
   const id = location.hash.slice(1) || "hero";
+  document.fonts.ready.then(() => { if (!document.fonts.check('900 20px Nunito')) document.title = 'FONT MISSING'; });
   const card = document.getElementById(id);
   card.classList.add("on");
 
