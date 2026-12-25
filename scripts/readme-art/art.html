@@ -1,0 +1,197 @@
+<!doctype html>
+<!-- The pictures in the README. Open with #hero, #bricks, #powerups or #palette;
+     scripts/make-readme-art.sh turns each into a PNG in docs/. Colours match Emberkiln/Game/Art.swift. -->
+<meta charset="utf-8">
+<style>
+  :root {
+    --ember: #FF8A3D; --hot: #FFE3A6; --flame: #FF4D4D; --ink: #0B0D1E;
+    --c0: #FF5D6C; --c1: #FF9F43; --c2: #FFD447; --c3: #62E08A;
+    --c4: #2FD3C0; --c5: #4DA8FF; --c6: #9B7BFF; --c7: #FF6BCB;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: transparent; }
+  body { font-family: ui-rounded, "SF Pro Rounded", -apple-system, system-ui, sans-serif; color: #fff; }
+  .card {
+    display: none; position: relative; overflow: hidden; width: 1280px; border-radius: 36px;
+    background:
+      radial-gradient(ellipse 95% 80% at 50% 125%, rgba(255,138,61,.30), rgba(255,138,61,0) 70%),
+      linear-gradient(#1B1340, #0D0B24 55%, #05060F);
+  }
+  .card.on { display: block; }
+  .spark { position: absolute; border-radius: 50%; background: #fff; }
+  .card > :not(.spark) { z-index: 1; }
+  .legend > :not(.spark), #palette > :not(.spark) { position: relative; }
+
+  /* Bricks, drawn the way Art.brick does. */
+  .brick {
+    position: relative; border-radius: 9px;
+    background: linear-gradient(color-mix(in srgb, var(--c) 78%, #fff), color-mix(in srgb, var(--c) 84%, #000));
+  }
+  .brick::before {
+    content: ""; position: absolute; left: 7px; right: 7px; top: 3px; height: 3px; border-radius: 2px;
+    background: rgba(255,255,255,.38);
+  }
+  .brick.two::after, .brick.three::after {
+    content: ""; position: absolute; inset: 7px; border-radius: 5px; border: 2.5px solid rgba(255,255,255,.75);
+  }
+  .brick.three::after { background: rgba(255,255,255,.30); }
+  .brick.steel { border-radius: 6px; background: linear-gradient(#C3CBDC, #596177); }
+  .brick.steel i { position: absolute; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: #3A4055; }
+  .brick.steel i:first-child { left: 8px; } .brick.steel i:last-child { right: 8px; }
+  .brick.bomb { background: linear-gradient(#3A2233, #1A0F1C); border: 3px solid var(--ember); }
+  .brick.bomb::before { display: none; }
+  .brick.bomb b {
+    position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; margin: -22px; border-radius: 50%;
+    background: radial-gradient(var(--hot), var(--ember) 45%, rgba(255,77,77,0) 100%);
+  }
+  .gone { visibility: hidden; }
+
+  .ball {
+    position: absolute; width: 34px; height: 34px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff, var(--hot) 55%, var(--ember));
+    box-shadow: 0 0 34px 12px rgba(255,138,61,.55);
+  }
+  .trail { position: absolute; border-radius: 50%; background: var(--ember); }
+  .paddle {
+    position: absolute; height: 26px; border-radius: 13px;
+    background: linear-gradient(90deg, var(--ember) 0 29px, transparent 29px calc(100% - 29px), var(--ember) calc(100% - 29px)),
+                linear-gradient(#fff, #AEB9E8);
+    box-shadow: 0 0 30px rgba(255,138,61,.35);
+  }
+
+  /* Hero */
+  #hero { height: 640px; }
+  #hero .words { position: absolute; left: 84px; top: 96px; }
+  #hero img { width: 108px; height: 108px; border-radius: 25px; box-shadow: 0 12px 40px rgba(0,0,0,.5); }
+  #hero h1 { margin-top: 30px; font-size: 118px; line-height: .92; font-weight: 900; }
+  #hero h1 span:first-child {
+    display: block; background: linear-gradient(var(--hot), var(--ember) 55%, var(--flame));
+    -webkit-background-clip: text; color: transparent; filter: drop-shadow(0 0 26px rgba(255,138,61,.55));
+  }
+  #hero h1 span:last-child { display: block; letter-spacing: 26px; padding-left: 6px; }
+  #hero p { margin-top: 30px; font-size: 34px; font-weight: 600; color: rgba(255,255,255,.82); }
+  #hero .chips { margin-top: 26px; display: flex; gap: 12px; }
+  #hero .chips span {
+    font-size: 22px; font-weight: 700; padding: 9px 18px; border-radius: 99px;
+    color: var(--hot); background: rgba(255,138,61,.14); border: 1.5px solid rgba(255,138,61,.45);
+  }
+  #hero .field { position: absolute; left: 708px; top: 0; width: 500px; height: 640px; }
+  #hero .grid { position: absolute; left: 0; top: 84px; display: grid; grid-template-columns: repeat(7, 64px); gap: 8px; }
+  #hero .grid .brick { height: 30px; }
+
+  /* Legends */
+  .legend { height: 330px; padding: 46px 40px 0; }
+  .legend h2 { font-size: 30px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; color: var(--hot); text-align: center; }
+  .legend .row { margin-top: 34px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .legend .item { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .legend .item strong { margin-top: 22px; font-size: 28px; font-weight: 800; }
+  .legend .item em { margin-top: 6px; font-style: normal; font-size: 22px; font-weight: 600; color: rgba(255,255,255,.66); }
+  #bricks .brick { width: 150px; height: 56px; border-radius: 13px; }
+  #bricks .brick.steel { border-radius: 8px; }
+
+  .cap {
+    width: 150px; height: 64px; border-radius: 32px; border: 3.5px solid rgba(255,255,255,.85);
+    display: grid; place-items: center;
+    background: linear-gradient(color-mix(in srgb, var(--c) 75%, #fff), color-mix(in srgb, var(--c) 80%, #000));
+    box-shadow: 0 0 34px color-mix(in srgb, var(--c) 45%, transparent);
+  }
+  .cap svg { width: 44px; height: 36px; fill: var(--ink); stroke: var(--ink); }
+
+  #palette { height: 286px; padding: 40px; }
+  #palette .row { display: grid; grid-template-columns: repeat(8, 1fr); gap: 14px; }
+  #palette .sw { height: 96px; border-radius: 18px; background: var(--c); display: grid; place-items: end center; padding-bottom: 10px;
+    font: 700 19px ui-monospace, "SF Mono", Menlo, monospace; color: var(--ink); }
+  #palette .row + .row { margin-top: 14px; grid-template-columns: repeat(5, 1fr); }
+  #palette .sw.dark { color: #fff; border: 1.5px solid rgba(255,255,255,.22); }
+</style>
+
+<section class="card" id="hero">
+  <div class="words">
+    <img src="../../Emberkiln/Assets.xcassets/AppIcon.appiconset/icon-1024.png" alt="">
+    <h1><span>EMBER</span><span>KILN</span></h1>
+    <p>The brick breaker with no last level.</p>
+    <div class="chips"><span>iPhone</span><span>iPad</span><span>No ads</span><span>Nothing leaves the device</span></div>
+  </div>
+  <div class="field">
+    <div class="grid" id="grid"></div>
+    <div class="paddle" style="left: 150px; top: 556px; width: 170px"></div>
+  </div>
+</section>
+
+<section class="card legend" id="bricks">
+  <h2>Know your bricks</h2>
+  <div class="row">
+    <div class="item"><div class="brick" style="--c: var(--c5)"></div><strong>Plain</strong><em>One hit</em></div>
+    <div class="item"><div class="brick two" style="--c: var(--c3)"></div><strong>Outlined</strong><em>Two hits</em></div>
+    <div class="item"><div class="brick three" style="--c: var(--c7)"></div><strong>Filled centre</strong><em>Three hits</em></div>
+    <div class="item"><div class="brick steel"><i></i><i></i></div><strong>Steel</strong><em>Can't be broken</em></div>
+    <div class="item"><div class="brick bomb"><b></b></div><strong>Glowing</strong><em>Blows up neighbours</em></div>
+  </div>
+</section>
+
+<section class="card legend" id="powerups">
+  <h2>Catch these with the paddle</h2>
+  <div class="row">
+    <div class="item"><div class="cap" style="--c: var(--c5)"><svg viewBox="0 0 44 36"><path d="M2 18 13 8v6h18V8l11 10-11 10v-6H13v6z" stroke="none"/></svg></div><strong>Wide paddle</strong><em>12 seconds</em></div>
+    <div class="item"><div class="cap" style="--c: var(--c3)"><svg viewBox="0 0 44 36"><circle cx="22" cy="9" r="7.5"/><circle cx="11" cy="26" r="7.5"/><circle cx="33" cy="26" r="7.5"/></svg></div><strong>Two more balls</strong><em>One becomes three</em></div>
+    <div class="item"><div class="cap" style="--c: var(--c6)"><svg viewBox="0 0 44 36"><path d="M6 24a14 13 0 0 1 28 0z" stroke="none"/><circle cx="38" cy="18" r="5" stroke="none"/><rect x="9" y="24" width="6" height="7" rx="2.5" stroke="none"/><rect x="25" y="24" width="6" height="7" rx="2.5" stroke="none"/><path d="M6 24 1 27" stroke-width="3" stroke-linecap="round"/></svg></div><strong>Slow ball</strong><em>10 seconds</em></div>
+    <div class="item"><div class="cap" style="--c: var(--c1)"><svg viewBox="0 0 44 36"><path d="M23 1c2 7 10 10 10 20a11 11 0 0 1-22 0c0-5 3-8 5-11 1 3 2 5 4 6 1-5 1-10 3-15z" stroke="none"/></svg></div><strong>Fireball</strong><em>8 seconds</em></div>
+    <div class="item"><div class="cap" style="--c: var(--c7)"><svg viewBox="0 0 44 36"><path d="M22 34C8 24 3 17 3 11a9.500 9.500 0 0 1 19-2 9.500 9.500 0 0 1 19 2c0 6-5 13-19 23z" stroke="none"/></svg></div><strong>Extra life</strong><em>Up to five</em></div>
+  </div>
+</section>
+
+<section class="card" id="palette">
+  <div class="row">
+    <div class="sw" style="--c: #FF5D6C">#FF5D6C</div><div class="sw" style="--c: #FF9F43">#FF9F43</div>
+    <div class="sw" style="--c: #FFD447">#FFD447</div><div class="sw" style="--c: #62E08A">#62E08A</div>
+    <div class="sw" style="--c: #2FD3C0">#2FD3C0</div><div class="sw" style="--c: #4DA8FF">#4DA8FF</div>
+    <div class="sw" style="--c: #9B7BFF">#9B7BFF</div><div class="sw" style="--c: #FF6BCB">#FF6BCB</div>
+  </div>
+  <div class="row">
+    <div class="sw" style="--c: #FFE3A6">#FFE3A6</div><div class="sw" style="--c: #FF8A3D">#FF8A3D</div>
+    <div class="sw" style="--c: #FF4D4D">#FF4D4D</div><div class="sw dark" style="--c: #1B1340">#1B1340</div>
+    <div class="sw dark" style="--c: #05060F">#05060F</div>
+  </div>
+</section>
+
+<script>
+  const id = location.hash.slice(1) || "hero";
+  const card = document.getElementById(id);
+  card.classList.add("on");
+
+  // The same sparks every time.
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const h = id === "hero" ? 640 : 400;
+  for (let i = 0; i < (id === "hero" ? 90 : 40); i++) {
+    const s = document.createElement("div"), r = 1 + rnd() * 2.6;
+    s.className = "spark";
+    s.style.cssText = `left:${rnd() * 1280}px;top:${rnd() * h}px;width:${r}px;height:${r}px;opacity:${0.06 + rnd() * 0.26}`;
+    card.prepend(s);
+  }
+
+  if (id === "hero") {
+    // A diamond of bricks with a hole the ball has eaten into it.
+    const rows = ["..111..", ".12221.", "1223221", "12s3s21", "122b221", ".1222..", "..11..."];
+    const grid = document.getElementById("grid");
+    rows.forEach((row, y) => [...row].forEach((cell, x) => {
+      const b = document.createElement("div");
+      b.className = "brick " + ({ ".": "gone", "2": "two", "3": "three", s: "steel", b: "bomb" }[cell] || "");
+      b.style.setProperty("--c", `var(--c${y})`);
+      if (cell === "s") b.innerHTML = "<i></i><i></i>";
+      if (cell === "b") b.innerHTML = "<b style='width:26px;height:26px;margin:-13px'></b>";
+      grid.append(b);
+    }));
+    const field = document.querySelector(".field");
+    for (let i = 9; i >= 1; i--) {
+      const t = document.createElement("div"), r = 26 - i * 2.2;
+      t.className = "trail";
+      t.style.cssText = `left:${372 - i * 13 - r / 2}px;top:${352 + i * 19 - r / 2}px;width:${r}px;height:${r}px;opacity:${0.34 - i * 0.034}`;
+      field.append(t);
+    }
+    const ball = document.createElement("div");
+    ball.className = "ball";
+    ball.style.cssText = "left:355px;top:335px";
+    field.append(ball);
+  }
+</script>
