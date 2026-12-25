@@ -29,11 +29,11 @@ feel right: the paddle sets the angle, and the ball never slips through a brick.
 
 | | |
 |---|---|
-| ♾️ **Unlimited levels** | Every level is made from its number, so level 57 is the same level 57 on every device. Twelve shapes, more rows, tougher bricks and a faster ball as you climb. |
+| ♾️ **Unlimited levels** | Every level is made from its number and the field's shape, so level 57 is the same level 57 on every device. Twelve shapes, more rows, tougher bricks and a faster ball as you climb. |
 | 🔥 **Multiplier** | Break bricks without touching the paddle and each one is worth more, up to ×8. |
 | 🏆 **High scores** | Your ten best games, kept on the device. |
 | 🔊 **Sound and haptics** | Each has its own switch. Sound obeys the silent switch and plays over your music. |
-| 📱 **iPhone and iPad** | On an iPad the field is a column in the middle of the screen, upright or sideways. |
+| 📱 **iPhone and iPad** | Start a game with an iPad sideways and you get the wide field: fifteen bricks across, fewer rows, and a paddle that covers less of it. Upright, it is the same tall field as on iPhone. Turn the iPad mid-game and the bricks stay put; the pause screen lets you play the level again on the other field. |
 | 🔒 **Private** | No network, no accounts, no tracking. Nothing leaves the device. |
 
 ### Bricks

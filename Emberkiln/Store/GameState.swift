@@ -53,6 +53,10 @@ final class GameState {
     /// Set at game over: 1 is a new best score. Nil when the score didn't make the list.
     var lastRank: Int?
     var lastBonus = 0
+    /// The shape of the field this game is played on. It only changes when the player asks.
+    var field = Field.tall
+    /// The score when the level in play began. Switching the field takes the player back to it.
+    var levelStartScore = 0
 
     var multiplier: Int { min(1 + combo / 4, 8) }
 
@@ -64,6 +68,7 @@ final class GameState {
         activeEffects = []
         lastRank = nil
         lastBonus = 0
+        levelStartScore = 0
     }
 }
 
@@ -72,6 +77,8 @@ struct ScoreEntry: Codable, Identifiable, Equatable {
     let score: Int
     let level: Int
     let date: Date
+    /// True for a game on the wide field. Missing in scores saved before there was one.
+    var wide: Bool?
 }
 
 /// The ten best games, kept on the device.
@@ -95,9 +102,9 @@ final class ScoreStore {
 
     /// Adds a finished game. Returns its place in the list (1 is the best), or nil if it didn't make it.
     @discardableResult
-    func submit(score: Int, level: Int, date: Date = .now) -> Int? {
+    func submit(score: Int, level: Int, wide: Bool = false, date: Date = .now) -> Int? {
         guard score > 0 else { return nil }
-        let entry = ScoreEntry(score: score, level: level, date: date)
+        let entry = ScoreEntry(score: score, level: level, date: date, wide: wide ? true : nil)
         let index = entries.firstIndex { score > $0.score } ?? entries.count
         guard index < ScoreStore.limit else { return nil }
         entries.insert(entry, at: index)

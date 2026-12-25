@@ -79,11 +79,14 @@ final class GameScene: SKScene {
     private let backdrop = SKSpriteNode()
     private let ceiling = SKSpriteNode(color: Palette.ember.withAlphaComponent(0.55), size: .zero)
     private let paddle = SKSpriteNode()
+    private let floor = SKSpriteNode(color: Palette.ember.withAlphaComponent(0.35), size: .zero)
     private let walls = [SKSpriteNode(color: Palette.ember.withAlphaComponent(0.35), size: .zero),
                          SKSpriteNode(color: Palette.ember.withAlphaComponent(0.35), size: .zero)]
 
-    /// Where the field sits on the screen. On an iPad the field is a column in the middle.
+    /// Where the field sits on the screen. It can be narrower than the screen, and a wide field on an upright
+    /// iPad is shorter too.
     private var origin = CGPoint.zero
+    private var wasLandscape: Bool?
     private var m = Metrics()
     private var bricks: [Brick] = []
     private var grid: [Int: Brick] = [:]
@@ -121,7 +124,7 @@ final class GameScene: SKScene {
         addChild(world)
         ceiling.zPosition = 1
         world.addChild(ceiling)
-        for wall in walls {
+        for wall in walls + [floor] {
             wall.zPosition = 1
             world.addChild(wall)
         }
@@ -144,6 +147,59 @@ final class GameScene: SKScene {
 
     override func didChangeSize(_ oldSize: CGSize) {
         relayout()
+        guard size.width > 10, size.height > 10 else { return }
+        let landscape = size.width > size.height
+        let turned = wasLandscape != nil && wasLandscape != landscape
+        wasLandscape = landscape
+        if game.phase == .menu {
+            // Nothing is at stake behind the menu, so the field just follows the screen.
+            if !bricks.isEmpty, fieldForScreen != game.field { showMenu() }
+        } else if turned, canSwitchField {
+            // Mid-game the bricks stay as they are. The pause screen offers the other field.
+            pause()
+        }
+    }
+
+    // MARK: The field's shape
+
+    /// Only an iPad has room for the wide field.
+    var canSwitchField: Bool { UIDevice.current.userInterfaceIdiom == .pad }
+
+    /// The field a new game gets: wide on an iPad held sideways, tall everywhere else.
+    private var fieldForScreen: Field {
+        canSwitchField && size.width > size.height * 1.15 ? .wide : .tall
+    }
+
+    /// Starts the level in play again on the other field. The points made on this level are taken back, so
+    /// switching can't be used to break the same bricks twice.
+    func switchField() {
+        guard game.phase == .paused, canSwitchField else { return }
+        removeAction(forKey: "next")
+        game.field = game.field == .wide ? .tall : .wide
+        game.score = game.levelStartScore
+        clearField()
+        relayout()
+        load(level: game.level)
+        paddleX = m.width / 2
+        drawPaddle()
+        serve()
+        lastTime = 0
+        game.phase = .ready
+    }
+
+    /// Where a field of this shape sits in a screen of this size. Its top edge is always the screen's.
+    static func fieldFrame(in size: CGSize, insets: UIEdgeInsets, field: Field) -> CGRect {
+        switch field {
+        case .tall:
+            // Never wider than a tall phone screen would make it, so bricks keep their shape on an iPad.
+            let width = min(size.width, (size.height * 0.56).rounded())
+            return CGRect(x: ((size.width - width) / 2).rounded(), y: 0, width: width, height: size.height)
+        case .wide:
+            // The whole screen of an iPad held sideways. Upright, it keeps its shape and takes the top of the screen.
+            let width = min(size.width, (size.height * 1.6).rounded())
+            let height = min(size.height, (width / 1.3).rounded() + insets.top + 58)
+            return CGRect(x: ((size.width - width) / 2).rounded(), y: size.height - height, width: width, height: height)
+        }
     }
 
     // MARK: Layout
@@ -151,18 +207,23 @@ final class GameScene: SKScene {
     private func relayout() {
         guard size.width > 10, size.height > 10 else { return }
         let old = m
-        m.width = GameScene.fieldWidth(in: size)
-        m.height = size.height
-        origin = CGPoint(x: ((size.width - m.width) / 2).rounded(), y: 0)
+        let wideField = game.field == .wide
+        let frame = GameScene.fieldFrame(in: size, insets: insets, field: game.field)
+        m.width = frame.width
+        m.height = frame.height
+        origin = frame.origin
         world.removeAction(forKey: "shake")
         world.position = origin
-        m.top = size.height - insets.top - 58
-        let cols = CGFloat(LevelGenerator.cols)
+        m.top = m.height - insets.top - 58
+        let cols = CGFloat(game.field.cols)
         m.brickW = (m.width - 2 * m.side - m.gap * (cols - 1)) / cols
-        m.brickH = (m.brickW * 0.5).rounded()
-        m.paddleY = insets.bottom + max(72, m.height * 0.11)
-        m.paddleH = max(12, m.width * 0.034)
-        m.ballR = max(6, m.width * 0.019)
+        m.brickH = (m.brickW * (wideField ? 0.42 : 0.5)).rounded()
+        // A field that stops short of the bottom of the screen is clear of the home indicator already.
+        m.paddleY = (origin.y > 1 ? 0 : insets.bottom) + max(wideField ? 60 : 72, m.height * 0.11)
+        // The ball and paddle are sized for nine bricks across, however many there are.
+        let unit = m.width * 9 / cols
+        m.paddleH = max(12, unit * 0.034)
+        m.ballR = max(6, unit * 0.019)
 
         textures.removeAll()
         backdrop.texture = Art.background(size: size)
@@ -174,6 +235,10 @@ final class GameScene: SKScene {
             wall.size = CGSize(width: 1.5, height: m.top)
             wall.position = CGPoint(x: index == 0 ? 0 : m.width, y: m.top / 2)
         }
+
+        floor.isHidden = origin.y < 1
+        floor.size = CGSize(width: m.width, height: 1.5)
+        floor.position = CGPoint(x: m.width / 2, y: 0)
 
         for brick in bricks { place(brick) }
         let sx = old.width > 0 ? m.width / old.width : 1
@@ -192,19 +257,21 @@ final class GameScene: SKScene {
         drawPaddle()
     }
 
-    /// The field is never wider than a tall phone screen would make it, so bricks keep their shape on an iPad.
-    static func fieldWidth(in size: CGSize) -> CGFloat {
-        min(size.width, (size.height * 0.56).rounded())
+    /// The wide field's paddle covers less of it, which is what makes that field harder.
+    private var targetPaddleWidth: CGFloat {
+        game.field == .wide ? m.width * (wide > 0 ? 0.25 : 0.16) : m.width * (wide > 0 ? 0.36 : 0.23)
     }
-
-    private var targetPaddleWidth: CGFloat { m.width * (wide > 0 ? 0.36 : 0.23) }
 
     private func place(_ brick: Brick) {
         let x = m.side + m.brickW / 2 + CGFloat(brick.col) * (m.brickW + m.gap)
         let y = m.top - m.brickH * 2 - m.brickH / 2 - CGFloat(brick.row) * (m.brickH + m.gap)
         brick.rect = CGRect(x: x - m.brickW / 2, y: y - m.brickH / 2, width: m.brickW, height: m.brickH)
         brick.node.position = CGPoint(x: x, y: y)
+        // A brick that is still popping in is scaled down, and a size set now would be blown up with it.
+        let scale = brick.node.xScale
+        brick.node.setScale(1)
         brick.node.size = brick.rect.size
+        brick.node.setScale(scale)
         brick.node.texture = texture(for: brick)
     }
 
@@ -257,6 +324,8 @@ final class GameScene: SKScene {
     /// Behind the menu: a level to look at, with nothing moving.
     func showMenu() {
         removeAction(forKey: "next")
+        game.field = fieldForScreen
+        relayout()
         clearField()
         load(level: Int.random(in: 1...40))
         brickLayer.alpha = 0.5
@@ -267,6 +336,8 @@ final class GameScene: SKScene {
     func startGame() {
         removeAction(forKey: "next")
         game.reset()
+        game.field = fieldForScreen
+        relayout()
         clearField()
         load(level: 1)
         brickLayer.alpha = 1
@@ -291,7 +362,7 @@ final class GameScene: SKScene {
 
     /// Leaves the game from the pause screen. The score still counts.
     func quit() {
-        if game.phase == .paused { scores.submit(score: game.score, level: game.level) }
+        if game.phase == .paused { scores.submit(score: game.score, level: game.level, wide: game.field == .wide) }
         showMenu()
     }
 
@@ -316,7 +387,7 @@ final class GameScene: SKScene {
         for brick in bricks { brick.node.removeFromParent() }
         bricks = []
         grid = [:]
-        let level = LevelGenerator.make(number)
+        let level = LevelGenerator.make(number, field: game.field)
         for spec in level.bricks {
             let brick = Brick(spec)
             bricks.append(brick)
@@ -681,7 +752,7 @@ final class GameScene: SKScene {
         ring.run(.sequence([.group([.scale(to: 3.4, duration: 0.28), .fadeOut(withDuration: 0.28)]), .removeFromParent()]))
         for dr in -1...1 {
             for dc in -1...1 where dr != 0 || dc != 0 {
-                guard brick.col + dc >= 0, brick.col + dc < LevelGenerator.cols, brick.row + dr >= 0,
+                guard brick.col + dc >= 0, brick.col + dc < game.field.cols, brick.row + dr >= 0,
                       let other = grid[LevelGenerator.key(brick.col + dc, brick.row + dr)], other.kind != .steel else { continue }
                 damage(other, lethal: true)
             }
@@ -711,6 +782,7 @@ final class GameScene: SKScene {
     private func nextLevel() {
         guard game.phase == .levelCleared else { return }
         game.level += 1
+        game.levelStartScore = game.score
         clearField()
         load(level: game.level)
         serve()
@@ -731,7 +803,7 @@ final class GameScene: SKScene {
         game.combo = 0
         if game.lives <= 0 {
             Sound.shared.play(.over)
-            game.lastRank = scores.submit(score: game.score, level: game.level)
+            game.lastRank = scores.submit(score: game.score, level: game.level, wide: game.field == .wide)
             game.phase = .gameOver
         } else {
             Sound.shared.play(.lose)

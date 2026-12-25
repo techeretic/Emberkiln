@@ -9,10 +9,14 @@ final class LevelGeneratorTests: XCTestCase {
     }
 
     func testEveryLevelCanBeWon() {
+        for field in [Field.tall, .wide] { check(field) }
+    }
+
+    private func check(_ field: Field) {
         for number in 1...500 {
-            let level = LevelGenerator.make(number)
+            let level = LevelGenerator.make(number, field: field)
             XCTAssertGreaterThanOrEqual(level.breakableCount, 10, "level \(number)")
-            XCTAssertLessThanOrEqual(level.rows, LevelGenerator.maxRows)
+            XCTAssertLessThanOrEqual(level.rows, field.maxRows)
             let steel = level.bricks.filter { $0.kind == .steel }
             for a in steel {
                 for b in steel where a != b {
@@ -21,11 +25,20 @@ final class LevelGeneratorTests: XCTestCase {
                 }
             }
             for brick in level.bricks {
-                XCTAssertTrue((0..<LevelGenerator.cols).contains(brick.col) && (0..<level.rows).contains(brick.row))
+                XCTAssertTrue((0..<field.cols).contains(brick.col) && (0..<level.rows).contains(brick.row))
                 if case .normal(let hp) = brick.kind { XCTAssertTrue((1...3).contains(hp)) }
             }
             XCTAssertEqual(Set(level.bricks.map { LevelGenerator.key($0.col, $0.row) }).count, level.bricks.count)
         }
+    }
+
+    func testWideFieldIsWiderAndShorter() {
+        XCTAssertEqual(LevelGenerator.make(7, field: .wide), LevelGenerator.make(7, field: .wide))
+        XCTAssertNotEqual(LevelGenerator.make(7, field: .wide), LevelGenerator.make(7))
+        let wide = LevelGenerator.make(40, field: .wide), tall = LevelGenerator.make(40)
+        XCTAssertEqual(wide.bricks.map(\.col).max(), 14)
+        XCTAssertEqual(tall.bricks.map(\.col).max(), 8)
+        XCTAssertLessThan(wide.rows, tall.rows)
     }
 
     func testFirstLevelIsGentle() {
@@ -34,11 +47,13 @@ final class LevelGeneratorTests: XCTestCase {
     }
 
     func testLevelsMirrorLeftToRight() {
-        for number in 1...60 {
-            let level = LevelGenerator.make(number)
-            let cells = Set(level.bricks.map { LevelGenerator.key($0.col, $0.row) })
-            for brick in level.bricks {
-                XCTAssertTrue(cells.contains(LevelGenerator.key(LevelGenerator.cols - 1 - brick.col, brick.row)))
+        for field in [Field.tall, .wide] {
+            for number in 1...60 {
+                let level = LevelGenerator.make(number, field: field)
+                let cells = Set(level.bricks.map { LevelGenerator.key($0.col, $0.row) })
+                for brick in level.bricks {
+                    XCTAssertTrue(cells.contains(LevelGenerator.key(field.cols - 1 - brick.col, brick.row)))
+                }
             }
         }
     }

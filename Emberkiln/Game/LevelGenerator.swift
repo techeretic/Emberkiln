@@ -37,13 +37,22 @@ struct Level: Equatable {
     var breakableCount: Int { bricks.filter { $0.kind != .steel }.count }
 }
 
-/// Makes every level from its number alone: there is no last level.
-enum LevelGenerator {
-    static let cols = 9
-    static let maxRows = 11
-    static let colorCount = 8
+/// The shape of the playing field. Tall is the phone's column of nine bricks across. Wide fills an iPad held
+/// sideways: fifteen across and fewer rows.
+enum Field: String, Codable {
+    case tall, wide
 
-    private static let center = cols / 2
+    var cols: Int { self == .wide ? 15 : 9 }
+    var maxRows: Int { self == .wide ? 7 : 11 }
+
+    func rows(level n: Int) -> Int {
+        self == .wide ? min(4 + n / 3, maxRows) : min(5 + n / 2, maxRows)
+    }
+}
+
+/// Makes every level from its number and the field's shape alone: there is no last level.
+enum LevelGenerator {
+    static let colorCount = 8
 
     private enum Shape: CaseIterable {
         case wall, checker, pyramid, columns, diamond, stripes, zigzag, frame, scatter, rings, hourglass, arrows
@@ -53,19 +62,21 @@ enum LevelGenerator {
     private static let opening: [Shape] = [.wall, .checker, .pyramid, .columns, .diamond, .stripes, .zigzag, .frame,
                                            .rings, .hourglass]
 
-    static func make(_ number: Int) -> Level {
+    static func make(_ number: Int, field: Field = .tall) -> Level {
         let n = max(1, number)
-        var rng = SplitMix64(state: UInt64(n) &* 0x2545_F491_4F6C_DD1D)
-        let rows = min(5 + n / 2, maxRows)
+        let cols = field.cols
+        let center = cols / 2
+        var rng = SplitMix64(state: (UInt64(n) &* 0x2545_F491_4F6C_DD1D) ^ (field == .wide ? 0x57_1D_E0 : 0))
+        let rows = field.rows(level: n)
         let shape = n <= opening.count ? opening[n - 1] : Shape.allCases.randomElement(using: &rng)!
 
-        var filled = cells(shape, rows: rows, rng: &rng)
-        if filled.count < 14 { filled = cells(.wall, rows: rows, rng: &rng) }
+        var filled = cells(shape, rows: rows, cols: cols, rng: &rng)
+        if filled.count < 14 { filled = cells(.wall, rows: rows, cols: cols, rng: &rng) }
 
         // Steel: never next to other steel, not even diagonally. So no brick can be walled in.
         var steel = Set<Int>()
         if n >= 3 {
-            let wanted = min((n - 1) / 2, 7)
+            let wanted = min((n - 1) / 2, field == .wide ? 10 : 7)
             var tries = 0
             while steel.count < wanted, tries < 60 {
                 tries += 1
@@ -81,7 +92,7 @@ enum LevelGenerator {
 
         var bombs = Set<Int>()
         if n >= 2 {
-            let wanted = min(1 + n / 4, 4)
+            let wanted = min(1 + n / 4, field == .wide ? 6 : 4)
             var tries = 0
             let choices = filled.sorted()  // a set has no fixed order, and the level must not depend on it
             while bombs.count < wanted, tries < 40 {
@@ -124,7 +135,8 @@ enum LevelGenerator {
         return false
     }
 
-    private static func cells(_ shape: Shape, rows: Int, rng: inout SplitMix64) -> Set<Int> {
+    private static func cells(_ shape: Shape, rows: Int, cols: Int, rng: inout SplitMix64) -> Set<Int> {
+        let center = cols / 2
         let mid = Double(rows - 1) / 2
         let scatter = (0..<rows).map { _ in (0...center).map { _ in Double.random(in: 0..<1, using: &rng) < 0.66 } }
         var out = Set<Int>()

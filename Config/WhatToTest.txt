@@ -1,6 +1,9 @@
-Emberkiln now runs on iPad too.
+New on iPad: the wide field.
 
-- iPad: play upright and sideways, and turn the iPad in the middle of a level. The field should stay a column in the middle.
-- iPhone: nothing should have changed. Check that the field still fills the screen.
-- Catch each power-up: wide paddle, two more balls, slow ball, fireball, extra life.
-- Try it with the silent switch on and off, and with music playing.
+- Hold the iPad sideways and tap Play. The bricks should fill the whole width, fifteen across.
+- Turn the iPad upright mid-game. The game should pause, and the wide field should sit in the top part of the screen with nothing lost.
+- On the pause screen, try "Play on the tall field". The level starts again and the points from that level are taken back.
+- Start a game upright, then pause and try "Play on the wide field".
+- High scores from the wide field are marked "Wide field".
+
+On iPhone nothing should have changed.

@@ -47,7 +47,8 @@ struct RootView: View {
                 case .paused:
                     HUDView(game: game, pause: {})
                         .frame(maxWidth: fieldWidth(proxy))
-                    PauseView(resume: scene.resume, restart: scene.startGame, quit: scene.quit)
+                    PauseView(game: game, canSwitchField: scene.canSwitchField, resume: scene.resume,
+                              switchField: scene.switchField, restart: scene.startGame, quit: scene.quit)
                         .transition(.opacity)
                 case .gameOver:
                     GameOverView(game: game, best: scores.best, again: scene.startGame, menu: scene.showMenu)
@@ -66,12 +67,12 @@ struct RootView: View {
         .sheet(isPresented: $showHelp) { HelpView() }
     }
 
-    /// The score bar is as wide as the field, which on an iPad is a column in the middle of the screen.
+    /// The score bar is as wide as the field, which can be narrower than the screen.
     private func fieldWidth(_ proxy: GeometryProxy) -> CGFloat {
         let safe = proxy.safeAreaInsets
         let full = CGSize(width: proxy.size.width + safe.leading + safe.trailing,
                           height: proxy.size.height + safe.top + safe.bottom)
-        return GameScene.fieldWidth(in: full)
+        return GameScene.fieldFrame(in: full, insets: insets(proxy), field: game.field).width
     }
 
     private func insets(_ proxy: GeometryProxy) -> UIEdgeInsets {
@@ -271,7 +272,10 @@ struct Card<Content: View>: View {
 }
 
 struct PauseView: View {
+    let game: GameState
+    let canSwitchField: Bool
     let resume: () -> Void
+    let switchField: () -> Void
     let restart: () -> Void
     let quit: () -> Void
     @AppStorage(Settings.soundKey) private var sound = true
@@ -283,6 +287,16 @@ struct PauseView: View {
                 .font(.system(.largeTitle, design: .rounded, weight: .black))
                 .foregroundStyle(.white)
             EmberButton(title: "Resume", symbol: "play.fill", action: resume)
+            if canSwitchField {
+                let wide = game.field == .wide
+                EmberButton(title: wide ? "Play on the tall field" : "Play on the wide field",
+                            symbol: wide ? "rectangle.portrait.fill" : "rectangle.fill", filled: false, action: switchField)
+                Text("Starts level \(game.level) again\(game.score > game.levelStartScore ? ", and takes back this level's points" : "").")
+                    .font(.system(.footnote, design: .rounded))
+                    .foregroundStyle(.white.opacity(0.7))
+                    .multilineTextAlignment(.center)
+                    .padding(.bottom, 4)
+            }
             EmberButton(title: "Start over", symbol: "arrow.counterclockwise", filled: false, action: restart)
             EmberButton(title: "Main menu", symbol: "house.fill", filled: false, action: quit)
             VStack(spacing: 8) {
@@ -358,7 +372,7 @@ struct ScoresView: View {
                                     Text(entry.score.formatted())
                                         .font(.system(.title3, design: .rounded, weight: .bold))
                                         .monospacedDigit()
-                                    Text("Level \(entry.level) · \(entry.date.formatted(date: .abbreviated, time: .omitted))")
+                                    Text("\(entry.wide == true ? "Wide field · " : "")Level \(entry.level) · \(entry.date.formatted(date: .abbreviated, time: .omitted))")
                                         .font(.system(.footnote, design: .rounded))
                                         .foregroundStyle(.secondary)
                                 }
@@ -402,6 +416,12 @@ struct HelpView: View {
                     row("square.stack.3d.up.fill", .ember, "Bricks with a white outline take two hits. Filled ones take three. Steel can't be broken.")
                     row("burst.fill", .ember, "Glowing bricks blow up their neighbours.")
                     row("multiply", .ember, "Break bricks without touching the paddle to raise your multiplier, up to ×8.")
+                }
+                if UIDevice.current.userInterfaceIdiom == .pad {
+                    Section("On iPad") {
+                        row("rectangle.fill", .ember, "Start a game with the iPad sideways for the wide field: fifteen bricks across and a paddle that covers less of it.")
+                        row("rectangle.portrait.fill", .ember, "Turn the iPad mid-game and the bricks stay as they are. Pause to play the level again on the other field.")
+                    }
                 }
                 Section("Power-ups") {
                     ForEach(PowerKind.allCases, id: \.self) { kind in
