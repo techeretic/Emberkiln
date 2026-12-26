@@ -339,7 +339,12 @@ final class GameScene: SKScene {
         game.field = fieldForScreen
         relayout()
         clearField()
-        load(level: 1)
+        #if DEBUG
+        // For store screenshots: `-demoLevel 7` starts on that level.
+        let demoLevel = UserDefaults.standard.integer(forKey: "demoLevel")
+        if demoLevel > 1 { game.level = demoLevel }
+        #endif
+        load(level: game.level)
         brickLayer.alpha = 1
         paddle.isHidden = false
         paddleX = m.width / 2
@@ -460,6 +465,13 @@ final class GameScene: SKScene {
         }
         guard game.phase == .playing else { return }
 
+        #if DEBUG
+        // For store screenshots: `-demo YES` makes the paddle follow the lowest ball.
+        if UserDefaults.standard.bool(forKey: "demo"), let low = balls.min(by: { $0.pos.y < $1.pos.y }) {
+            paddleX = low.pos.x + CGFloat(sin(currentTime * 1.7)) * paddleW * 0.32
+            drawPaddle()
+        }
+        #endif
         levelTime += dt
         sinceBrick += dt
         tickEffects(dt)
