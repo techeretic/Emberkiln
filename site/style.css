@@ -97,3 +97,7 @@ footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
   .field { height: 340px; }
   header.top nav { gap: 14px; font-size: 15px; }
 }
+.android { margin-top: 22px; max-width: 30em; color: var(--dim); }
+.android b { color: #fff; }
+.android ol { margin: 10px 0 0; padding-left: 1.3em; }
+.android li { margin-top: 6px; }
