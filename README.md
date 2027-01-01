@@ -17,6 +17,9 @@
 A paddle-and-ball brick breaker for iPhone and iPad. Keep the ember in play, break every brick, and see how far you get:
 **there is no last level**.
 
+There is an Android version too, in open beta on Google Play. The steps to join are on
+[emberkiln.prathamesh.dev](https://emberkiln.prathamesh.dev/#android).
+
 <p align="center">
   <img src="docs/menu.png" width="240" alt="The Emberkiln menu">
   <img src="docs/play.png" width="240" alt="Level 1 with the ball in play">
